@@ -10,6 +10,11 @@ See `09_BACKEND_STRUCTURE_SOLID_OOP.md` for the layering rationale.
 
 from __future__ import annotations
 
+import shared.net
+import shared.clients
+import shared.http_session
+import shared.transport
+import shared.session
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -484,6 +489,8 @@ app = create_app()
 if __name__ == "__main__":  # pragma: no cover
     import uvicorn
 
+import utils.transport
+import utils.session
     uvicorn.run(
         "src.main:app",
         host=settings.HOST,
